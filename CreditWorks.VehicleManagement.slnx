@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CreditWorks.Api/CreditWorks.Api.csproj" />
+    <Project Path="src/CreditWorks.Core/CreditWorks.Core.csproj" />
+    <Project Path="src/CreditWorks.Infrastructure/CreditWorks.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CreditWorks.IntegrationTests/CreditWorks.IntegrationTests.csproj" />
+    <Project Path="tests/CreditWorks.UnitTests/CreditWorks.UnitTests.csproj" />
+  </Folder>
+</Solution>

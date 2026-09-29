@@ -1,0 +1,22 @@
+# Visual Studio
+.vs/
+**/.vs/
+
+# .NET build output
+bin/
+obj/
+**/bin/
+**/obj/
+
+# Frontend
+node_modules/
+dist/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Visual Studio user files
+*.user
+*.suo
