@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace CreditWorks.UnitTests.Validation
+namespace CreditWorks.UnitTests.Validation { 
 
     // Test class for the CategoryValidator service.
     public class CategoryValidatorTests

@@ -3,6 +3,7 @@
     <Project Path="src/CreditWorks.Api/CreditWorks.Api.csproj" />
     <Project Path="src/CreditWorks.Core/CreditWorks.Core.csproj" />
     <Project Path="src/CreditWorks.Infrastructure/CreditWorks.Infrastructure.csproj" />
+    <Project Path="src/CreditWorks.Middleware/CreditWorks.Middleware.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CreditWorks.IntegrationTests/CreditWorks.IntegrationTests.csproj" />
