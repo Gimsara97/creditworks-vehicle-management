@@ -1,0 +1,35 @@
+
+<template>
+    <lightning-card title="CreditWorks Vehicle Dashboard" icon-name="custom:custom31">
+
+        <div class="slds-p-around_medium">
+
+            <p class="slds-m-bottom_small">
+                {statusMessage}
+            </p>
+
+            <template lwc:if={errorMessage}>
+                <div class="slds-text-color_error
+                            slds-m-bottom_small">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <lightning-button
+                label="Refresh Vehicles"
+                icon-name="utility:refresh"
+                onclick={handleRefresh}
+                class="slds-m-bottom_medium">
+            </lightning-button>
+
+            <lightning-datatable
+                key-field="Id"
+                data={vehicles}
+                columns={columns}
+                is-loading={isLoading}
+                hide-checkbox-column>
+            </lightning-datatable>
+
+        </div>
+    </lightning-card>
+</template>
