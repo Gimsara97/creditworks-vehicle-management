@@ -48,6 +48,29 @@ if (app.Environment.IsDevelopment())
 
 //app.UseHttpsRedirection();
 app.UseCors("Frontend");
+if (!app.Environment.IsDevelopment())
+{
+    app.Use(async (context, next) =>
+    {
+        if (HttpMethods.IsPost(context.Request.Method) ||
+            HttpMethods.IsPut(context.Request.Method) ||
+            HttpMethods.IsPatch(context.Request.Method) ||
+            HttpMethods.IsDelete(context.Request.Method))
+        {
+            context.Response.StatusCode =
+                StatusCodes.Status403Forbidden;
+
+            await context.Response.WriteAsJsonAsync(new
+            {
+                error = "Write operations are disabled in production."
+            });
+
+            return;
+        }
+
+        await next(context);
+    });
+}
 app.MapControllers();
 
 app.Run();
