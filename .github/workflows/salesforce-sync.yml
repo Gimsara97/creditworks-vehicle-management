@@ -1,0 +1,36 @@
+
+name: CreditWorks Salesforce Sync
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Synchronize Vehicles to Salesforce
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.x"
+
+      - name: Restore middleware dependencies
+        run: dotnet restore src/CreditWorks.Middleware/CreditWorks.Middleware.csproj
+
+      - name: Build middleware
+        run: dotnet build src/CreditWorks.Middleware/CreditWorks.Middleware.csproj --configuration Release --no-restore
+
+      - name: Run Salesforce synchronization
+        run: dotnet run --project src/CreditWorks.Middleware/CreditWorks.Middleware.csproj --configuration Release --no-build -- --sync-once
+        env:
+          DOTNET_ENVIRONMENT: Development
+          CreditWorksApi__BaseUrl: https://creditworks-api-dev-g6gpc5d9c3egbtba.eastasia-01.azurewebsites.net/
+          Salesforce__ClientId: ${{ secrets.SALESFORCE_CLIENT_ID }}
+          Salesforce__ClientSecret: ${{ secrets.SALESFORCE_CLIENT_SECRET }}

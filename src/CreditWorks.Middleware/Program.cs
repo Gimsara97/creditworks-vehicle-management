@@ -9,7 +9,7 @@ builder.Services.AddHttpClient<CreditWorksApiClient>(client =>
 {
     var baseUrl = builder.Configuration["CreditWorksApi:BaseUrl"] ?? throw new InvalidOperationException("CreditWorksApi:BaseUrl configuration is missing.");
     client.BaseAddress = new Uri(baseUrl);  
-    client.Timeout = TimeSpan.FromSeconds(30);
+    client.Timeout = TimeSpan.FromSeconds(90);
 });
 builder.Services.AddHttpClient<SalesforceAuthService>();
 builder.Services.AddHttpClient<SalesforceVehicleService>();
