@@ -55,6 +55,13 @@ namespace CreditWorks.Middleware.Services
 
             // Step 3: Log summary
             _logger.LogInformation(  "Synchronization completed. " + "Successful: {Success}, Failed: {Failed}", successCount, failedCount);
+
+            if (failedCount > 0)
+            {
+                throw new InvalidOperationException(
+                    $"Vehicle synchronization failed for {failedCount} of {vehicles.Count} vehicles.");
+            }
+
         }
     }
 }
