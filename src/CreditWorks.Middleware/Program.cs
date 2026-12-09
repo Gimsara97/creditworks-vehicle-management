@@ -65,6 +65,20 @@ if (args.Contains("--test-salesforce-vehicle"))
     return;
 }
 
+if (args.Contains("--sync-once"))
+{
+    using var syncHost = builder.Build();
+
+    using var scope = syncHost.Services.CreateScope();
+
+    var syncService = scope.ServiceProvider
+        .GetRequiredService<VehicleSyncService>();
+
+    await syncService.SyncAllVehiclesAsync();
+
+    Console.WriteLine("One-time synchronization completed.");
+    return;
+}
 
 var host = builder.Build();
 host.Run();
